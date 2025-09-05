@@ -1,29 +1,29 @@
-const apiUrl = "https://cat-fact.herokuapp.com/facts";
-listJoke();
+const apiUrl = "https://randomuser.me/api/";
+listData();
 
 const button = document.getElementById("btn");
-const setup = document.getElementById("setup");
-const punchline = document.getElementById("punchline");
+const setup = document.getElementById("name");
+const punchline = document.getElementById("age");
 const statusText = document.getElementById("status");
 
-button.addEventListener("click", waitJoke);
+button.addEventListener("click", loading);
 
-async function listJoke() {
+async function listData() {
     const res = await fetch(apiUrl)
     const result = await res.json();
-    renderJoke(result);
+    renderText(result);
 }
 
-function waitJoke(){
+function loading(){
     setup.innerHTML = "";
     punchline.innerHTML = "";
     statusText.textContent = "Loading";
-    listJoke();
+    listData();
 }
 
-function renderJoke(data){
-    setup.textContent = data.setup;
-    punchline.textContent = data.punchline;
+function renderText(data){
+    setup.textContent = data.results[0].name.first;
+    punchline.textContent = data.results[0].name.last;
     statusText.innerHTML = "";
 }
 
