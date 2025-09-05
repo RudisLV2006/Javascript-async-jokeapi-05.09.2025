@@ -1,12 +1,12 @@
-const apiUrl = "https://official-joke-api.appspot.com/random_joke";
+const apiUrl = "https://cat-fact.herokuapp.com/facts";
+listJoke();
 
 const button = document.getElementById("btn");
 const setup = document.getElementById("setup");
 const punchline = document.getElementById("punchline");
-const status = document.getElementById("status");
+const statusText = document.getElementById("status");
 
-
-button.addEventListener("click", listJoke);
+button.addEventListener("click", waitJoke);
 
 async function listJoke() {
     const res = await fetch(apiUrl)
@@ -14,9 +14,17 @@ async function listJoke() {
     renderJoke(result);
 }
 
+function waitJoke(){
+    setup.innerHTML = "";
+    punchline.innerHTML = "";
+    statusText.textContent = "Loading";
+    listJoke();
+}
+
 function renderJoke(data){
     setup.textContent = data.setup;
     punchline.textContent = data.punchline;
+    statusText.innerHTML = "";
 }
 
 
