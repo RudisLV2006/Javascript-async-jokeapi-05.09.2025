@@ -6,15 +6,13 @@ const punchline = document.getElementById("punchline");
 const status = document.getElementById("status");
 
 
-button.addEventListener("click", async function(){
-    try {
-        const res = await fetch(apiUrl)
-        const result = await res.json();
-        renderJoke(result);
-    } catch (error) {
-        console.log(error.message);
-    }
-});
+button.addEventListener("click", listJoke);
+
+async function listJoke() {
+    const res = await fetch(apiUrl)
+    const result = await res.json();
+    renderJoke(result);
+}
 
 function renderJoke(data){
     setup.textContent = data.setup;
